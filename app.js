@@ -29,10 +29,6 @@ app.use(methodOverride('_method'));
 app.engine('ejs', ejsMate);
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.get("/", (req, res) => {
-    res.redirect("/listings");
-});
-
 //index route
 app.get('/listings', wrapAsync(async(req, res) => {
  const allListings = await Listing.find({})
